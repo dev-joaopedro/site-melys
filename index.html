@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melys Candle — Velas Aromáticas Artesanais</title>
+  <meta name="description" content="Melys Candle: velas aromáticas 100% artesanais, feitas à mão com amor. Descubra nossas coleções Haven, Clássicas, Personalizados e muito mais. Frete grátis acima de R$300." />
+  <meta property="og:title" content="Melys Candle — Velas Aromáticas Artesanais" />
+  <meta property="og:description" content="Cada vela é uma experiência sensorial criada à mão para transformar seu espaço em refúgio." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://melyscandle.com.br/" />
+
+  <style>
+    /* ===================================================
+       GOOGLE FONTS
+    =================================================== */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&display=swap');
+
+    /* ===================================================
+       DESIGN TOKENS
+    =================================================== */
+    :root {
+      --cream:       #FAF7F2;
+      --sand:        #F0EBE1;
+      --terracota:   #C8956C;
+      --dark:        #2C2117;
+      --mid:         #7A6655;
+      --caramel:     #D4B896;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Jost', system-ui, sans-serif;
+      --font-script:  'Dancing Script', cursive;
+      --transition:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-card:  0 8px 32px rgba(44, 33, 23, 0.10);
+      --shadow-hover: 0 20px 56px rgba(44, 33, 23, 0.18);
+      --radius:       8px;
+    }
+
+    /* ===================================================
+       RESET & BASE
+    =================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 90%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ===================================================
+       SCROLL-REVEAL CLASSES
+    =================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ===================================================
+       1. ANNOUNCEMENT BAR
+    =================================================== */
+    .announcement-bar {
+      background: var(--dark);
+      color: var(--caramel);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .announcement-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+      will-change: transform;
+    }
+
+    .announcement-track span {
+      padding: 0 48px;
+    }
+
+    .announcement-sep {
+      color: var(--terracota);
+      margin: 0 4px;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===================================================
+       2. HEADER / NAVBAR
+    =================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: transparent;
+      transition: background var(--transition), box-shadow var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background: rgba(250, 247, 242, 0.97);
+      box-shadow: 0 2px 24px rgba(44, 33, 23, 0.08);
+      border-bottom-color: rgba(212, 184, 150, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 18px 0 10px;
+    }
+
+    .header-logo {
+      text-align: center;
+      grid-column: 2;
+    }
+
+    .header-logo .brand-name {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--dark);
+      display: block;
+      line-height: 1;
+    }
+
+    .header-logo .brand-tagline {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--mid);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: flex-end;
+      grid-column: 3;
+    }
+
+    .icon-btn {
+      position: relative;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .icon-btn:hover { background: rgba(200, 149, 108, 0.12); color: var(--terracota); }
+    .icon-btn:focus-visible { outline: 2px solid var(--terracota); outline-offset: 2px; }
+
+    .cart-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: var(--terracota);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .cart-badge.show { opacity: 1; transform: scale(1); }
+
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: background var(--transition);
+    }
+
+    .hamburger-btn:hover { background: rgba(200, 149, 108, 0.12); }
+
+    .hamburger-btn span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--dark);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .hamburger-btn.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger-btn.active span:nth-child(2) { opacity: 0; }
+    .hamburger-btn.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* NAV */
+    .header-nav {
+      border-top: 1px solid rgba(212, 184, 150, 0.25);
+      padding: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 14px 22px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color var(--transition);
+    }
+
+    .nav-link:hover { color: var(--terracota); }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 22px;
+      right: 22px;
+      height: 1px;
+      background: var(--terracota);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* MEGA MENU */
+    .mega-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--cream);
+      border: 1px solid rgba(212, 184, 150, 0.4);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      min-width: 480px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 800;
+    }
+
+    .nav-item:hover .mega-menu,
+    .nav-item.open .mega-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mega-link {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      transition: background var(--transition), color var(--transition);
+      letter-spacing: 0.04em;
+    }
+
+    .mega-link small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 2px;
+    }
+
+    .mega-link:hover {
+      background: var(--sand);
+      color: var(--terracota);
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 950;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      padding: 80px 24px 40px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 1.5rem;
+      color: var(--dark);
+      padding: 8px;
+      border-radius: 50%;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .mobile-menu-close:hover { background: var(--sand); color: var(--terracota); }
+
+    .mobile-nav-link {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--dark);
+      text-transform: uppercase;
+      padding: 10px 0;
+      transition: color var(--transition);
+    }
+
+    .mobile-nav-link:hover { color: var(--terracota); }
+
+    /* ===================================================
+       3. HERO SECTION
+    =================================================== */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, #F5ECD8 0%, #EDD9BA 40%, #E0C89A 75%, #D4B890 100%);
+    }
+
+    /* Wax texture overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      mix-blend-mode: multiply;
+    }
+
+    /* Warm vignette */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(200, 149, 108, 0.15) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      padding: 80px 24px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--terracota);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--terracota);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dark);
+      line-height: 1.05;
+      margin-bottom: 28px;
+    }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--mid);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--terracota);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 2px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      will-change: transform;
+    }
+
+    .btn-primary:hover {
+      background: #b67d57;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 149, 108, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--terracota);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 2px;
+      border: 1.5px solid var(--terracota);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      will-change: transform;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(200, 149, 108, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Flame SVG decoration */
+    .flame-deco {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      width: 56px;
+      height: 56px;
+      border: 1.5px solid rgba(200, 149, 108, 0.5);
+      border-radius: 50%;
+      animation: pulse-ring 2.4s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(200, 149, 108, 0.4);
+      border-radius: 50%;
+      animation: pulse-ring 2.4s ease-in-out 0.5s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%   { transform: translateX(-50%) scale(1); opacity: 0.8; }
+      50%  { transform: translateX(-50%) scale(1.15); opacity: 0.4; }
+      100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    }
+
+    /* ===================================================
+       SECTION HEADINGS
+    =================================================== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--terracota);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--mid);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    .section-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .section-rule::before,
+    .section-rule::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: var(--caramel);
+    }
+
+    /* ===================================================
+       4. COLLECTIONS GRID
+    =================================================== */
+    .collections {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .collection-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      will-change: transform;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .collection-inner {
+      padding: 48px 36px 40px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .collection-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 33, 23, 0);
+      transition: background var(--transition);
+    }
+
+    .collection-card:hover::after {
+      background: rgba(44, 33, 23, 0.06);
+    }
+
+    .collection-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+
+    .collection-text {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--mid);
+      line-height: 1.65;
+      margin-top: 10px;
+    }
+
+    .collection-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-top: 24px;
+      border-bottom: 1px solid var(--caramel);
+      padding-bottom: 3px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .collection-card:hover .collection-cta {
+      color: var(--terracota);
+      border-color: var(--terracota);
+    }
+
+    /* ===================================================
+       5. FEATURED PRODUCTS
+    =================================================== */
+    .products {
+      padding: 100px 0;
+      background: var(--sand);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-svg-icon {
+      opacity: 0.35;
+    }
+
+    .product-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-discount {
+      background: var(--terracota);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .badge-freeship {
+      background: #6B8C6B;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .product-info {
+      padding: 20px 20px 24px;
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .product-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .price-current {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .price-original {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--mid);
+      text-decoration: line-through;
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      background: var(--dark);
+      color: var(--caramel);
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 13px;
+      border-radius: 2px;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .btn-add-cart:hover {
+      background: var(--terracota);
+      color: #fff;
+    }
+
+    /* ===================================================
+       6. BRAND QUOTE / MANIFESTO
+    =================================================== */
+    .manifesto {
+      padding: 100px 24px;
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .manifesto-rule {
+      width: 56px;
+      height: 1px;
+      background: var(--terracota);
+      margin: 0 auto;
+    }
+
+    .manifesto-quote {
+      font-family: var(--font-script);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 600;
+      color: var(--caramel);
+      line-height: 1.5;
+      max-width: 760px;
+      margin: 36px auto;
+      letter-spacing: 0.02em;
+    }
+
+    .manifesto-attr {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(212, 184, 150, 0.6);
+      margin-bottom: 36px;
+    }
+
+    /* ===================================================
+       7. ABOUT / DIFERENCIAIS
+    =================================================== */
+    .about {
+      padding: 100px 0;
+      background: var(--sand);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    .about-card {
+      text-align: center;
+      padding: 48px 32px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 184, 150, 0.3);
+      transition: transform var(--transition), box-shadow var(--transition);
+      will-change: transform;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 24px;
+      color: var(--terracota);
+    }
+
+    .about-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .about-text {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+
+    /* ===================================================
+       8. INSTAGRAM FEED MOCKUP
+    =================================================== */
+    .instagram {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .insta-item {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .insta-item-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform var(--transition);
+      will-change: transform;
+    }
+
+    .insta-item:hover .insta-item-bg {
+      transform: scale(1.06);
+    }
+
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 33, 23, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .insta-item:hover .insta-overlay { opacity: 1; }
+
+    .insta-overlay svg { color: #fff; }
+
+    .insta-overlay span {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    /* ===================================================
+       9. NEWSLETTER
+    =================================================== */
+    .newsletter {
+      padding: 100px 24px;
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 50%, #F5ECD8 0%, #EDD9BA 60%, #E5CFA8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+    }
+
+    .newsletter-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      margin-top: 32px;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(44, 33, 23, 0.12);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 16px 20px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--dark);
+      background: #fff;
+      border: none;
+      outline: none;
+      border-radius: 0;
+    }
+
+    .newsletter-input::placeholder { color: var(--mid); opacity: 0.7; }
+    .newsletter-input:focus { box-shadow: inset 0 0 0 2px var(--terracota); }
+
+    .newsletter-btn {
+      background: var(--dark);
+      color: var(--caramel);
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--terracota);
+      color: #fff;
+    }
+
+    .newsletter-confirm {
+      display: none;
+      animation: fadeSlideUp 0.5s ease forwards;
+    }
+
+    .newsletter-confirm.show { display: block; }
+
+    .newsletter-confirm-text {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .newsletter-confirm-sub {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--mid);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================
+       10. FOOTER
+    =================================================== */
+    .site-footer {
+      background: var(--dark);
+      padding: 72px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(212, 184, 150, 0.15);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--caramel);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .footer-brand-desc {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: rgba(160, 144, 126, 0.9);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 184, 150, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--caramel);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .footer-social-btn:hover {
+      background: rgba(200, 149, 108, 0.2);
+      border-color: var(--terracota);
+      color: var(--terracota);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-link {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: #A0907E;
+      transition: color var(--transition);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-link:hover { color: var(--caramel); }
+
+    .footer-info-item {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: #A0907E;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .footer-payments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .payment-chip {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      border: 1px solid rgba(212, 184, 150, 0.3);
+      border-radius: 3px;
+      padding: 4px 10px;
+    }
+
+    .footer-bottom {
+      padding-top: 32px;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: rgba(160, 144, 126, 0.6);
+      letter-spacing: 0.08em;
+    }
+
+    /* ===================================================
+       CART DRAWER
+    =================================================== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 33, 23, 0.45);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+      backdrop-filter: blur(2px);
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 420px;
+      max-width: 100vw;
+      background: var(--cream);
+      z-index: 1200;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      border-bottom: 1px solid rgba(212, 184, 150, 0.25);
+    }
+
+    .cart-header-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+
+    .cart-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .cart-close:hover { background: var(--sand); color: var(--terracota); }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--mid);
+    }
+
+    .cart-empty-icon {
+      margin: 0 auto 20px;
+      opacity: 0.3;
+    }
+
+    .cart-empty-text {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .cart-empty-sub {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(212, 184, 150, 0.2);
+      align-items: center;
+    }
+
+    .cart-item-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--terracota);
+    }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--caramel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .qty-btn:hover { background: var(--sand); border-color: var(--terracota); }
+
+    .qty-value {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .cart-remove {
+      color: var(--mid);
+      padding: 4px;
+      border-radius: 4px;
+      transition: color var(--transition);
+      display: flex;
+    }
+
+    .cart-remove:hover { color: #c0392b; }
+
+    .cart-footer {
+      padding: 24px 28px;
+      border-top: 1px solid rgba(212, 184, 150, 0.25);
+    }
+
+    .cart-subtotal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .cart-subtotal-label {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .cart-subtotal-value {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .cart-checkout-btn {
+      width: 100%;
+      background: var(--terracota);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 17px;
+      border-radius: 2px;
+      transition: background var(--transition);
+    }
+
+    .cart-checkout-btn:hover { background: #b67d57; }
+
+    .cart-freeship-note {
+      text-align: center;
+      margin-top: 12px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: var(--mid);
+    }
+
+    .cart-freeship-note.met {
+      color: #6B8C6B;
+      font-weight: 600;
+    }
+
+    /* ===================================================
+       TOAST NOTIFICATION
+    =================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 1400;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--dark);
+      color: var(--caramel);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      padding: 14px 20px;
+      border-radius: 4px;
+      border-left: 3px solid var(--terracota);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      max-width: 320px;
+    }
+
+    .toast.out {
+      animation: toastOut 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px) translateX(10px); }
+      to   { opacity: 1; transform: translateY(0) translateX(0); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) translateX(0); }
+      to   { opacity: 0; transform: translateY(-10px) translateX(10px); }
+    }
+
+    /* ===================================================
+       RESPONSIVE — TABLET (768px)
+    =================================================== */
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Announcement */
+      .announcement-bar { font-size: 0.68rem; height: 32px; }
+
+      /* Header */
+      .header-top { padding: 14px 0 8px; }
+      .header-logo .brand-name { font-size: 1.7rem; }
+      .header-icons .icon-btn:not(.cart-icon-btn):not(.hamburger-btn) { display: none; }
+      .hamburger-btn { display: flex; }
+
+      .header-nav { display: none; }
+
+      /* Hero */
+      .hero { min-height: 80vh; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 280px; justify-content: center; }
+
+      /* Collections */
+      .collections-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .collection-inner { height: 220px; padding: 32px 24px 28px; }
+      .collection-name { font-size: 1.5rem; }
+
+      /* Products */
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      /* About */
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      /* Instagram */
+      .instagram-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .instagram-grid .insta-item:nth-child(n+4) { display: none; }
+
+      /* Newsletter */
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-btn { padding: 16px; }
+
+      /* Footer */
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      /* Cart drawer */
+      .cart-drawer { width: 100vw; }
+
+      /* Toast */
+      .toast-container { bottom: 16px; right: 16px; left: 16px; }
+      .toast { max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .collections-grid { grid-template-columns: 1fr; }
+      .hero-headline { letter-spacing: 0.06em; }
+    }
+
+    /* ===================================================
+       FOCUS VISIBLE (accessibility)
+    =================================================== */
+    :focus-visible {
+      outline: 2px solid var(--terracota);
+      outline-offset: 3px;
+    }
+
+    /* Scrollbar */
+    .cart-items::-webkit-scrollbar { width: 4px; }
+    .cart-items::-webkit-scrollbar-track { background: var(--sand); }
+    .cart-items::-webkit-scrollbar-thumb { background: var(--caramel); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- ========================
+       1. ANNOUNCEMENT BAR
+  ========================= -->
+  <div class="announcement-bar" role="banner" aria-label="Promoções e informações da loja">
+    <div class="announcement-track" aria-hidden="true">
+      <span>FRETE GRÁTIS acima de R$300 <span class="announcement-sep">·</span> Cupom WELCOME na primeira compra <span class="announcement-sep">·</span> Velas 100% artesanais feitas à mão <span class="announcement-sep">·</span> FRETE GRÁTIS acima de R$300 <span class="announcement-sep">·</span> Cupom WELCOME na primeira compra <span class="announcement-sep">·</span> Velas 100% artesanais feitas à mão <span class="announcement-sep">·</span> FRETE GRÁTIS acima de R$300 <span class="announcement-sep">·</span> Cupom WELCOME na primeira compra <span class="announcement-sep">·</span> Velas 100% artesanais feitas à mão <span class="announcement-sep">·</span></span>
+      <span aria-hidden="true">FRETE GRÁTIS acima de R$300 <span class="announcement-sep">·</span> Cupom WELCOME na primeira compra <span class="announcement-sep">·</span> Velas 100% artesanais feitas à mão <span class="announcement-sep">·</span> FRETE GRÁTIS acima de R$300 <span class="announcement-sep">·</span> Cupom WELCOME na primeira compra <span class="announcement-sep">·</span> Velas 100% artesanais feitas à mão <span class="announcement-sep">·</span> FRETE GRÁTIS acima de R$300 <span class="announcement-sep">·</span> Cupom WELCOME na primeira compra <span class="announcement-sep">·</span> Velas 100% artesanais feitas à mão <span class="announcement-sep">·</span></span>
+    </div>
+  </div>
+
+  <!-- ========================
+       2. HEADER / NAVBAR
+  ========================= -->
+  <header class="site-header" id="site-header" role="banner">
+    <div class="container">
+      <div class="header-top">
+
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger-btn icon-btn" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- Logo -->
+        <div class="header-logo">
+          <a href="#" aria-label="Melys Candle — página inicial">
+            <span class="brand-name">Melys Candle</span>
+            <span class="brand-tagline">velas aromáticas artesanais</span>
+          </a>
+        </div>
+
+        <!-- Icons -->
+        <div class="header-icons">
+          <button class="icon-btn" aria-label="Buscar produtos">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+          <button class="icon-btn" aria-label="Minha conta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button class="icon-btn cart-icon-btn" id="cart-btn" aria-label="Abrir carrinho de compras" aria-expanded="false" aria-controls="cart-drawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="header-nav" aria-label="Navegação principal">
+        <ul class="nav-list" role="list">
+          <li class="nav-item">
+            <a href="#" class="nav-link">Início</a>
+          </li>
+          <li class="nav-item" id="colecoes-nav">
+            <a href="#colecoes" class="nav-link" aria-haspopup="true" aria-expanded="false">Coleções</a>
+            <div class="mega-menu" role="menu" aria-label="Coleções da Melys Candle">
+              <a class="mega-link" href="#colecoes" role="menuitem">Haven<small>Refúgio sensorial</small></a>
+              <a class="mega-link" href="#colecoes" role="menuitem">Clássicas<small>Fragrâncias atemporais</small></a>
+              <a class="mega-link" href="#colecoes" role="menuitem">Personalizados<small>Feito para você</small></a>
+              <a class="mega-link" href="#colecoes" role="menuitem">Decorativas<small>Arte que perfuma</small></a>
+              <a class="mega-link" href="#colecoes" role="menuitem">Acessórios<small>Complete seu ritual</small></a>
+              <a class="mega-link" href="#colecoes" role="menuitem">Momentos<small>Presentes especiais</small></a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#produtos" class="nav-link">Lançamentos</a>
+          </li>
+          <li class="nav-item">
+            <a href="#colecoes" class="nav-link">Personalizados</a>
+          </li>
+          <li class="nav-item">
+            <a href="#colecoes" class="nav-link">Acessórios</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu mobile" aria-modal="true">
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fechar menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="#" class="mobile-nav-link" onclick="closeMobileMenu()">Início</a>
+    <a href="#colecoes" class="mobile-nav-link" onclick="closeMobileMenu()">Coleções</a>
+    <a href="#produtos" class="mobile-nav-link" onclick="closeMobileMenu()">Lançamentos</a>
+    <a href="#colecoes" class="mobile-nav-link" onclick="closeMobileMenu()">Personalizados</a>
+    <a href="#colecoes" class="mobile-nav-link" onclick="closeMobileMenu()">Acessórios</a>
+    <div style="margin-top:24px; display:flex; gap:12px;">
+      <a href="https://instagram.com/melys_candle" target="_blank" rel="noopener" aria-label="Instagram da Melys Candle" style="color:var(--terracota)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ========================
+         3. HERO SECTION
+    ========================= -->
+    <section class="hero" aria-label="Seção principal" id="hero">
+
+      <!-- Background decorative flame -->
+      <svg class="flame-deco" width="600" height="700" viewBox="0 0 600 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="300" cy="380" rx="180" ry="280" fill="#C8956C" opacity="0.8"/>
+        <ellipse cx="300" cy="200" rx="90" ry="160" fill="#C8956C" opacity="0.6"/>
+        <ellipse cx="300" cy="140" rx="48" ry="90" fill="#E8C49A" opacity="0.9"/>
+      </svg>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal">Melys Candle · Artesanal</p>
+        <h1 class="hero-headline reveal reveal-delay-1">
+          Feito com Amor,<br/>Aceso com Intenção
+        </h1>
+        <p class="hero-sub reveal reveal-delay-2">
+          Cada vela é uma experiência sensorial criada à mão para transformar seu espaço em refúgio.
+        </p>
+        <div class="hero-ctas reveal reveal-delay-3">
+          <a href="#produtos" class="btn-primary">Explorar Coleção</a>
+          <a href="#about" class="btn-secondary">Conheça Nossa História</a>
+        </div>
+      </div>
+
+      <!-- Pulse ring -->
+      <div class="pulse-ring" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========================
+         4. COLLECTIONS GRID
+    ========================= -->
+    <section class="collections" id="colecoes" aria-labelledby="colecoes-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Descobrir</span>
+          <h2 class="section-title reveal reveal-delay-1" id="colecoes-title">Nossas Coleções</h2>
+          <p class="section-desc reveal reveal-delay-2">Cada coleção carrega uma intenção única — escolha a fragrância que fala com o seu momento.</p>
+          <div class="section-rule reveal reveal-delay-3" aria-hidden="true"></div>
+        </div>
+
+        <div class="collections-grid">
+          <!-- Haven -->
+          <article class="collection-card reveal reveal-delay-1" style="background:#E8D5C4;">
+            <div class="collection-inner">
+              <div>
+                <h3 class="collection-name">Haven</h3>
+                <p class="collection-text">Fragrâncias que criam um refúgio de paz e aconchego dentro do seu lar.</p>
+              </div>
+              <a href="#" class="collection-cta" aria-label="Ver coleção Haven">
+                Ver Coleção
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Clássicas -->
+          <article class="collection-card reveal reveal-delay-2" style="background:#D4C5B0;">
+            <div class="collection-inner">
+              <div>
+                <h3 class="collection-name">Clássicas</h3>
+                <p class="collection-text">Aromas atemporais que se tornaram favoritos de quem ama velas artesanais.</p>
+              </div>
+              <a href="#" class="collection-cta" aria-label="Ver coleção Clássicas">
+                Ver Coleção
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Personalizados -->
+          <article class="collection-card reveal reveal-delay-3" style="background:#C9B8A8;">
+            <div class="collection-inner">
+              <div>
+                <h3 class="collection-name">Personali&shy;zados</h3>
+                <p class="collection-text">Crie sua vela exclusiva — sua fragrância, seu momento, seu presente.</p>
+              </div>
+              <a href="#" class="collection-cta" aria-label="Ver coleção Personalizados">
+                Ver Coleção
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Decorativas -->
+          <article class="collection-card reveal reveal-delay-1" style="background:#DDD0C0;">
+            <div class="collection-inner">
+              <div>
+                <h3 class="collection-name">Decorativas</h3>
+                <p class="collection-text">Arte que perfuma — peças que decoram e encantam qualquer ambiente.</p>
+              </div>
+              <a href="#" class="collection-cta" aria-label="Ver coleção Decorativas">
+                Ver Coleção
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Acessórios -->
+          <article class="collection-card reveal reveal-delay-2" style="background:#E2D6C8;">
+            <div class="collection-inner">
+              <div>
+                <h3 class="collection-name">Acessórios</h3>
+                <p class="collection-text">Complete seu ritual aromático com porta-velas, apagadores e muito mais.</p>
+              </div>
+              <a href="#" class="collection-cta" aria-label="Ver coleção Acessórios">
+                Ver Coleção
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Momentos -->
+          <article class="collection-card reveal reveal-delay-3" style="background:#CAB9A6;">
+            <div class="collection-inner">
+              <div>
+                <h3 class="collection-name">Momentos</h3>
+                <p class="collection-text">Presentes que criam memórias — para quem você ama e quer surpreender.</p>
+              </div>
+              <a href="#" class="collection-cta" aria-label="Ver coleção Momentos">
+                Ver Coleção
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         5. FEATURED PRODUCTS
+    ========================= -->
+    <section class="products" id="produtos" aria-labelledby="produtos-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Mais Pedidos</span>
+          <h2 class="section-title reveal reveal-delay-1" id="produtos-title">Os Mais Amados</h2>
+          <p class="section-desc reveal reveal-delay-2">Os favoritos das nossas clientes — cada um com uma história sensorial única.</p>
+          <div class="section-rule reveal reveal-delay-3" aria-hidden="true"></div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <!-- Products rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         6. BRAND QUOTE / MANIFESTO
+    ========================= -->
+    <section class="manifesto" aria-label="Manifesto da marca">
+      <div class="manifesto-rule reveal" aria-hidden="true"></div>
+      <blockquote>
+        <p class="manifesto-quote reveal reveal-delay-1">
+          "Acender uma vela é abrir espaço para o descanso,<br>a leveza e o conforto."
+        </p>
+        <footer class="manifesto-attr reveal reveal-delay-2">— Melys Candle</footer>
+      </blockquote>
+      <div class="manifesto-rule reveal reveal-delay-3" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========================
+         7. ABOUT / DIFERENCIAIS
+    ========================= -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Por Que Nos Escolher</span>
+          <h2 class="section-title reveal reveal-delay-1" id="about-title">Com Amor em Cada Detalhe</h2>
+          <p class="section-desc reveal reveal-delay-2">Cada vela que sai daqui carrega atenção, cuidado e intenção — do começo ao fim.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Card 1 -->
+          <article class="about-card reveal reveal-delay-1">
+            <div class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 48C28 48 10 38 10 22C10 16.477 14.477 12 20 12C23.19 12 26.02 13.49 28 15.82C29.98 13.49 32.81 12 36 12C41.523 12 46 16.477 46 22C46 38 28 48 28 48Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M22 26C23.5 24.5 25.5 23.5 28 24C30.5 24.5 32.5 26 34 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="about-title">Feito com Amor</h3>
+            <p class="about-text">Nossas peças são 100% artesanais e feitas com as nossas próprias mãos — com dedicação em cada etapa do processo.</p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="about-card reveal reveal-delay-2">
+            <div class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="20" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 20V16C20 13.791 21.791 12 24 12H32C34.209 12 36 13.791 36 16V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M22 32L26 36L34 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="about-title">Atendimento Personalizado</h3>
+            <p class="about-text">Velas personalizadas criadas especialmente para transformar ideias e momentos em algo único e inesquecível.</p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="about-card reveal reveal-delay-3">
+            <div class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 12C28 12 14 18 14 30C14 35.523 18.477 40 24 40C25.64 40 27.18 39.573 28.52 38.82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M28 12C28 12 42 18 42 30C42 35.523 37.523 40 32 40C30.36 40 28.82 39.573 27.48 38.82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="28" cy="42" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M28 39V32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="about-title">Presentes Perfumados</h3>
+            <p class="about-text">Uma forma delicada de demonstrar carinho e criar memórias especiais através do aroma — presente que fica na lembrança.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         8. INSTAGRAM FEED MOCKUP
+    ========================= -->
+    <section class="instagram" aria-labelledby="instagram-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Nos Siga</span>
+          <h2 class="section-title reveal reveal-delay-1" id="instagram-title">@melys_candle</h2>
+          <p class="section-desc reveal reveal-delay-2">Cada foto conta a história de uma fragrância. Venha se inspirar no nosso feed.</p>
+        </div>
+
+        <a href="https://instagram.com/melys_candle" target="_blank" rel="noopener" aria-label="Ver perfil @melys_candle no Instagram">
+          <div class="instagram-grid reveal">
+            <!-- 6 placeholders with unique gradients -->
+            <div class="insta-item">
+              <div class="insta-item-bg" style="background:linear-gradient(135deg,#E8D5C4 0%,#C8956C 100%);width:100%;height:100%;"></div>
+              <div class="insta-overlay">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@melys_candle</span>
+              </div>
+            </div>
+            <div class="insta-item">
+              <div class="insta-item-bg" style="background:linear-gradient(135deg,#D4C5B0 0%,#B89880 100%);width:100%;height:100%;"></div>
+              <div class="insta-overlay">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@melys_candle</span>
+              </div>
+            </div>
+            <div class="insta-item">
+              <div class="insta-item-bg" style="background:linear-gradient(135deg,#F5ECD8 0%,#D4B896 100%);width:100%;height:100%;"></div>
+              <div class="insta-overlay">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@melys_candle</span>
+              </div>
+            </div>
+            <div class="insta-item">
+              <div class="insta-item-bg" style="background:linear-gradient(135deg,#CAB9A6 0%,#A08070 100%);width:100%;height:100%;"></div>
+              <div class="insta-overlay">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@melys_candle</span>
+              </div>
+            </div>
+            <div class="insta-item">
+              <div class="insta-item-bg" style="background:linear-gradient(135deg,#DDD0C0 0%,#C0A890 100%);width:100%;height:100%;"></div>
+              <div class="insta-overlay">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@melys_candle</span>
+              </div>
+            </div>
+            <div class="insta-item">
+              <div class="insta-item-bg" style="background:linear-gradient(135deg,#E8D5B8 0%,#C89870 100%);width:100%;height:100%;"></div>
+              <div class="insta-overlay">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@melys_candle</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================
+         9. NEWSLETTER
+    ========================= -->
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-inner">
+        <span class="section-label reveal" style="display:block;margin-bottom:12px;">Fique Por Dentro</span>
+        <h2 class="section-title reveal reveal-delay-1" id="newsletter-title">Receba Nossas Novidades</h2>
+        <p class="section-desc reveal reveal-delay-2">Fragrâncias, lançamentos e inspirações direto no seu e-mail.</p>
+
+        <div id="newsletter-form-wrap" class="reveal reveal-delay-3">
+          <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Formulário de inscrição na newsletter">
+            <label for="newsletter-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Seu e-mail</label>
+            <input
+              class="newsletter-input"
+              type="email"
+              id="newsletter-email"
+              name="email"
+              placeholder="Seu melhor e-mail..."
+              autocomplete="email"
+              required
+              aria-required="true"
+            />
+            <button type="submit" class="newsletter-btn">Quero Receber</button>
+          </form>
+        </div>
+
+        <div class="newsletter-confirm" id="newsletter-confirm" aria-live="polite">
+          <p class="newsletter-confirm-text">🕯️ Bem-vinda à família Melys!</p>
+          <p class="newsletter-confirm-sub">Em breve você receberá nossas novidades com muito carinho.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================
+       10. FOOTER
+  ========================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div>
+          <span class="footer-brand-name">Melys Candle</span>
+          <p class="footer-brand-desc">
+            Acender uma vela é abrir espaço para o descanso, a leveza e o conforto. Aqui, cada fragrância é pensada para acolher sua rotina com delicadeza.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com/melys_candle" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram da Melys Candle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook da Melys Candle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok da Melys Candle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="https://wa.me/5535998962302" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp da Melys Candle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <nav aria-label="Links institucionais">
+          <h3 class="footer-col-title">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Contato</a></li>
+            <li><a href="#" class="footer-link">Quem Somos</a></li>
+            <li><a href="#" class="footer-link">Trocas e Devoluções</a></li>
+            <li><a href="#" class="footer-link">Política de Privacidade</a></li>
+            <li><a href="#" class="footer-link">Termos de Uso</a></li>
+          </ul>
+        </nav>
+
+        <!-- Collections -->
+        <nav aria-label="Coleções">
+          <h3 class="footer-col-title">Coleções</h3>
+          <ul class="footer-links">
+            <li><a href="#colecoes" class="footer-link">Haven</a></li>
+            <li><a href="#colecoes" class="footer-link">Clássicas</a></li>
+            <li><a href="#colecoes" class="footer-link">Personalizados</a></li>
+            <li><a href="#colecoes" class="footer-link">Decorativas</a></li>
+            <li><a href="#colecoes" class="footer-link">Acessórios</a></li>
+            <li><a href="#colecoes" class="footer-link">Momentos</a></li>
+          </ul>
+        </nav>
+
+        <!-- Info -->
+        <div>
+          <h3 class="footer-col-title">Fale Conosco</h3>
+          <p class="footer-info-item">
+            <strong style="color:var(--caramel)">WhatsApp</strong><br>
+            <a href="https://wa.me/5535998962302" class="footer-link">(35) 99896-2302</a>
+          </p>
+          <p class="footer-info-item">
+            <strong style="color:var(--caramel)">Instagram</strong><br>
+            <a href="https://instagram.com/melys_candle" target="_blank" rel="noopener" class="footer-link">@melys_candle</a>
+          </p>
+          <p class="footer-info-item" style="color:var(--caramel);font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;margin-top:20px;margin-bottom:10px;">Formas de Pagamento</p>
+          <div class="footer-payments">
+            <span class="payment-chip">Pix</span>
+            <span class="payment-chip">Cartão</span>
+            <span class="payment-chip">Boleto</span>
+            <span class="payment-chip">Parcelado</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-bottom">
+        © 2026 Melys Candle. Todos os direitos reservados. Feito com ♥ e muito aroma.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================
+       CART OVERLAY + DRAWER
+  ========================= -->
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-label="Carrinho de compras" aria-modal="true">
+    <div class="cart-header">
+      <h2 class="cart-header-title">Carrinho</h2>
+      <button class="cart-close" id="cart-close-btn" aria-label="Fechar carrinho">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cart-items" aria-live="polite">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-subtotal">
+        <span class="cart-subtotal-label">Subtotal</span>
+        <span class="cart-subtotal-value" id="cart-subtotal">R$0,00</span>
+      </div>
+      <button class="cart-checkout-btn">Finalizar Compra</button>
+      <p class="cart-freeship-note" id="cart-freeship-note"></p>
+    </div>
+  </aside>
+
+  <!-- ========================
+       TOAST CONTAINER
+  ========================= -->
+  <div class="toast-container" id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- ========================
+       JAVASCRIPT
+  ========================= -->
+  <script>
+    /* =====================================================
+       PRODUCTS DATA
+    ===================================================== */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Chá Branco',
+        price: 70,
+        originalPrice: null,
+        gradient: 'linear-gradient(135deg, #F5ECD8 0%, #E8D5C4 100%)',
+        freeShip: true,
+        collection: 'Clássicas',
+      },
+      {
+        id: 2,
+        name: 'Lavanda Francesa',
+        price: 70,
+        originalPrice: null,
+        gradient: 'linear-gradient(135deg, #E0D0E8 0%, #C8B0D8 100%)',
+        freeShip: true,
+        collection: 'Haven',
+      },
+      {
+        id: 3,
+        name: 'Champanhe & Morango',
+        price: 70,
+        originalPrice: null,
+        gradient: 'linear-gradient(135deg, #F8E8E0 0%, #E8C8C0 100%)',
+        freeShip: true,
+        collection: 'Haven',
+      },
+      {
+        id: 4,
+        name: 'Alecrim',
+        price: 58,
+        originalPrice: 70,
+        gradient: 'linear-gradient(135deg, #D8E8D0 0%, #B8D0B0 100%)',
+        freeShip: false,
+        collection: 'Clássicas',
+      },
+      {
+        id: 5,
+        name: 'Cappuccino',
+        price: 60,
+        originalPrice: null,
+        gradient: 'linear-gradient(135deg, #E8D8C4 0%, #C8A880 100%)',
+        freeShip: false,
+        collection: 'Clássicas',
+      },
+      {
+        id: 6,
+        name: 'Vela Haven',
+        price: 70,
+        originalPrice: null,
+        gradient: 'linear-gradient(135deg, #E8D0B8 0%, #C8956C 100%)',
+        freeShip: true,
+        collection: 'Haven',
+      },
+    ];
+
+    /* =====================================================
+       CART STATE
+    ===================================================== */
+    let cart = [];
+
+    function getCartTotal() {
+      return cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+    }
+
+    function getCartCount() {
+      return cart.reduce((acc, item) => acc + item.qty, 0);
+    }
+
+    /* =====================================================
+       RENDER PRODUCTS
+    ===================================================== */
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+
+      const discount = (p) => p.originalPrice ? Math.round((1 - p.price / p.originalPrice) * 100) : null;
+
+      grid.innerHTML = PRODUCTS.map((p, i) => `
+        <article class="product-card reveal reveal-delay-${(i % 4) + 1}" data-product-id="${p.id}" aria-label="${p.name}">
+          <div class="product-img-wrap">
+            <div class="product-img-placeholder" style="background:${p.gradient};" aria-label="Imagem da vela ${p.name}">
+              <svg class="product-svg-icon" width="60" height="80" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="16" y="30" width="28" height="40" rx="4" fill="#2C2117" opacity="0.15"/>
+                <ellipse cx="30" cy="30" rx="14" ry="5" fill="#2C2117" opacity="0.1"/>
+                <path d="M30 28C30 28 26 22 28 16C29 13 32 12 32 12C32 12 28 17 32 21C34 23 35 20 35 20C35 20 38 24 34 28C32.5 29.5 30 28 30 28Z" fill="#C8956C" opacity="0.6"/>
+                <line x1="30" y1="28" x2="30" y2="30" stroke="#2C2117" stroke-width="1" opacity="0.2"/>
+              </svg>
+            </div>
+            <div class="product-badges">
+              ${discount(p) ? `<span class="badge-discount">${discount(p)}% OFF</span>` : ''}
+              ${p.freeShip ? `<span class="badge-freeship">Frete Grátis</span>` : ''}
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">${p.name}</h3>
+            <div class="product-price-wrap">
+              <span class="price-current">R$${p.price.toFixed(2).replace('.',',')}</span>
+              ${p.originalPrice ? `<span class="price-original">R$${p.originalPrice.toFixed(2).replace('.',',')}</span>` : ''}
+            </div>
+            <button class="btn-add-cart" onclick="addToCart(${p.id})" aria-label="Adicionar ${p.name} ao carrinho">COMPRAR</button>
+          </div>
+        </article>
+      `).join('');
+
+      // Re-observe new elements
+      observeReveal();
+    }
+
+    /* =====================================================
+       ADD TO CART
+    ===================================================== */
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(i => i.id === productId);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      openCart();
+      showToast(`${product.name} adicionado ao carrinho! 🛒`);
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty = Math.max(0, item.qty + delta);
+      if (item.qty === 0) removeFromCart(productId);
+      else updateCartUI();
+    }
+
+    /* =====================================================
+       UPDATE CART UI
+    ===================================================== */
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const cartItemsEl = document.getElementById('cart-items');
+      const cartFooter = document.getElementById('cart-footer');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+      const freeShipNote = document.getElementById('cart-freeship-note');
+
+      const count = getCartCount();
+      const total = getCartTotal();
+
+      // Badge
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.add('show');
+      } else {
+        badge.classList.remove('show');
+      }
+
+      // Items
+      if (cart.length === 0) {
+        cartFooter.style.display = 'none';
+        cartItemsEl.innerHTML = `
+          <div class="cart-empty">
+            <div class="cart-empty-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M14 18L10 10H6" stroke="#7A6655" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 18H46L42 38H18L14 18Z" stroke="#7A6655" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="22" cy="44" r="3" stroke="#7A6655" stroke-width="1.5"/>
+                <circle cx="38" cy="44" r="3" stroke="#7A6655" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <p class="cart-empty-text">Seu carrinho está vazio</p>
+            <p class="cart-empty-sub">Explore nossas coleções e encontre a vela perfeita para você.</p>
+          </div>
+        `;
+      } else {
+        cartFooter.style.display = 'block';
+        cartSubtotal.textContent = `R$${total.toFixed(2).replace('.', ',')}`;
+
+        // Free shipping progress
+        if (total >= 300) {
+          freeShipNote.textContent = '✓ Frete grátis aplicado!';
+          freeShipNote.className = 'cart-freeship-note met';
+        } else {
+          const remaining = (300 - total).toFixed(2).replace('.', ',');
+          freeShipNote.textContent = `Faltam R$${remaining} para frete grátis`;
+          freeShipNote.className = 'cart-freeship-note';
+        }
+
+        cartItemsEl.innerHTML = cart.map(item => `
+          <div class="cart-item" data-item-id="${item.id}">
+            <div class="cart-item-img" style="background:${item.gradient};" aria-hidden="true">
+              <svg width="24" height="32" viewBox="0 0 60 80" fill="none" aria-hidden="true">
+                <rect x="16" y="30" width="28" height="40" rx="4" fill="#2C2117" opacity="0.2"/>
+                <path d="M30 28C30 28 26 22 28 16C29 13 32 12 32 12C32 12 28 17 32 21C34 23 35 20 35 20C35 20 38 24 34 28C32.5 29.5 30 28 30 28Z" fill="#C8956C" opacity="0.8"/>
+              </svg>
+            </div>
+            <div class="cart-item-info">
+              <p class="cart-item-name">${item.name}</p>
+              <p class="cart-item-price">R$${item.price.toFixed(2).replace('.', ',')}</p>
+              <div class="cart-item-qty">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)" aria-label="Diminuir quantidade de ${item.name}">−</button>
+                <span class="qty-value" aria-label="Quantidade: ${item.qty}">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)" aria-label="Aumentar quantidade de ${item.name}">+</button>
+              </div>
+            </div>
+            <button class="cart-remove" onclick="removeFromCart(${item.id})" aria-label="Remover ${item.name} do carrinho">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* =====================================================
+       CART OPEN / CLOSE
+    ===================================================== */
+    function openCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      const btn = document.getElementById('cart-btn');
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      const btn = document.getElementById('cart-btn');
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('cart-btn').addEventListener('click', () => {
+      const drawer = document.getElementById('cart-drawer');
+      if (drawer.classList.contains('open')) closeCart();
+      else openCart();
+    });
+
+    document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+    document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+    // Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCart();
+        closeMobileMenu();
+      }
+    });
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      toast.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('out');
+        toast.addEventListener('animationend', () => toast.remove(), { once: true });
+      }, 3000);
+    }
+
+    /* =====================================================
+       STICKY HEADER
+    ===================================================== */
+    const header = document.getElementById('site-header');
+    const announcementBar = document.querySelector('.announcement-bar');
+
+    function onScroll() {
+      const scrollY = window.scrollY;
+      const barH = announcementBar ? announcementBar.offsetHeight : 0;
+      if (scrollY > barH + 10) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+    const hamburger = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileClose = document.getElementById('mobile-menu-close');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('open');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
+
+    mobileClose.addEventListener('click', closeMobileMenu);
+
+    function openMobileMenu() {
+      mobileMenu.classList.add('open');
+      hamburger.classList.add('active');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    /* =====================================================
+       SCROLL REVEAL (IntersectionObserver)
+    ===================================================== */
+    function observeReveal() {
+      const revealEls = document.querySelectorAll('.reveal:not(.visible)');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealEls.forEach(el => observer.observe(el));
+    }
+
+    /* =====================================================
+       NEWSLETTER
+    ===================================================== */
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletter-email').value;
+        if (!email || !email.includes('@')) {
+          showToast('Por favor, insira um e-mail válido.');
+          return;
+        }
+        document.getElementById('newsletter-form-wrap').style.display = 'none';
+        const confirm = document.getElementById('newsletter-confirm');
+        confirm.classList.add('show');
+        showToast('Inscrição realizada com sucesso! 🕯️');
+      });
+    }
+
+    /* =====================================================
+       INIT
+    ===================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      observeReveal();
+    });
+
+    // Also observe immediately for above-fold
+    observeReveal();
+  </script>
+</body>
+</html>
