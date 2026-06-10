@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coleção Haven — Melys Candle | Refúgio Sensorial</title>
+  <meta name="description" content="Coleção Haven da Melys Candle: fragrâncias que criam um refúgio de paz e aconchego. Velas artesanais 100% feitas à mão. Frete grátis acima de R$300." />
+  <meta property="og:title" content="Coleção Haven — Melys Candle" />
+  <meta property="og:description" content="Fragrâncias que criam um refúgio de paz e aconchego dentro do seu lar." />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <script>
+    window.ROOT_PATH = '../';
+    window.CURRENT_COLLECTION = 'haven';
+  </script>
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <main>
+
+    <!-- ========================
+         COLLECTION HERO
+    ========================= -->
+    <section class="collection-hero"
+      style="background: radial-gradient(ellipse 80% 70% at 50% 40%, #F5E4D4 0%, #E8C8A8 50%, #D4A880 100%);"
+      aria-labelledby="collection-title">
+      <div class="container">
+        <div class="collection-hero-content">
+
+          <nav class="breadcrumb" aria-label="Navegação estrutural">
+            <a href="../index.html">Início</a>
+            <span class="breadcrumb-sep" aria-hidden="true">›</span>
+            <a href="../index.html#colecoes">Coleções</a>
+            <span class="breadcrumb-sep" aria-hidden="true">›</span>
+            <span aria-current="page">Haven</span>
+          </nav>
+
+          <p class="section-label reveal">Coleção</p>
+          <h1 class="collection-hero-title reveal reveal-delay-1" id="collection-title">Haven</h1>
+          <p class="collection-hero-desc reveal reveal-delay-2">
+            Fragrâncias que criam um refúgio de paz e aconchego dentro do seu lar.
+            A coleção Haven foi criada para quem busca um momento só seu.
+          </p>
+
+          <div class="collection-hero-meta reveal reveal-delay-3">
+            <div class="collection-hero-stat">
+              <span class="collection-hero-stat-value">5</span>
+              <span class="collection-hero-stat-label">Produtos</span>
+            </div>
+            <div class="collection-hero-divider" aria-hidden="true"></div>
+            <div class="collection-hero-stat">
+              <span class="collection-hero-stat-value">R$70</span>
+              <span class="collection-hero-stat-label">A partir de</span>
+            </div>
+            <div class="collection-hero-divider" aria-hidden="true"></div>
+            <div class="collection-hero-stat">
+              <span class="collection-hero-stat-value">100%</span>
+              <span class="collection-hero-stat-label">Artesanal</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         PRODUCTS GRID
+    ========================= -->
+    <section class="collection-products" aria-labelledby="products-heading">
+      <div class="container">
+
+        <div class="collection-toolbar">
+          <p class="collection-count" id="collection-count-label" aria-live="polite">
+            Carregando produtos...
+          </p>
+          <div class="collection-sort">
+            <label for="sort-select">Ordenar:</label>
+            <select class="sort-select" id="sort-select" aria-label="Ordenar produtos">
+              <option value="default">Em destaque</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="name-asc">A–Z</option>
+              <option value="new">Novidades</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="collection-products-grid" id="collection-products-grid">
+          <!-- Populado por collection.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================
+         MANIFESTO
+    ========================= -->
+    <section class="manifesto" aria-label="Manifesto da marca">
+      <div class="manifesto-rule reveal" aria-hidden="true"></div>
+      <blockquote>
+        <p class="manifesto-quote reveal reveal-delay-1">
+          "Acender uma vela Haven é encontrar<br>o seu caminho de volta para si mesma."
+        </p>
+        <footer class="manifesto-attr reveal reveal-delay-2">— Melys Candle</footer>
+      </blockquote>
+      <div class="manifesto-rule reveal reveal-delay-3" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========================
+         OUTRAS COLEÇÕES
+    ========================= -->
+    <section class="other-collections" aria-labelledby="other-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal">Explorar Mais</span>
+          <h2 class="section-title reveal reveal-delay-1" id="other-title">Outras Coleções</h2>
+        </div>
+        <div class="other-collections-grid" id="other-collections-grid">
+          <!-- Populado por collection.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         NEWSLETTER
+    ========================= -->
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-inner">
+        <span class="section-label reveal" style="display:block;margin-bottom:12px;">Fique Por Dentro</span>
+        <h2 class="section-title reveal reveal-delay-1" id="newsletter-title">Receba Nossas Novidades</h2>
+        <p class="section-desc reveal reveal-delay-2">Fragrâncias, lançamentos e inspirações direto no seu e-mail.</p>
+        <div id="newsletter-form-wrap" class="reveal reveal-delay-3">
+          <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Formulário de inscrição">
+            <label for="newsletter-email" class="sr-only">Seu e-mail</label>
+            <input class="newsletter-input" type="email" id="newsletter-email"
+              name="email" placeholder="Seu melhor e-mail..." autocomplete="email"
+              required aria-required="true" />
+            <button type="submit" class="newsletter-btn">Quero Receber</button>
+          </form>
+        </div>
+        <div class="newsletter-confirm" id="newsletter-confirm" aria-live="polite">
+          <p class="newsletter-confirm-text">🕯️ Bem-vinda à família Melys!</p>
+          <p class="newsletter-confirm-sub">Em breve você receberá nossas novidades com muito carinho.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/header.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/collection.js"></script>
+
+</body>
+</html>

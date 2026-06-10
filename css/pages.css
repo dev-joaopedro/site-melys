@@ -1,0 +1,584 @@
+/* =====================================================
+   HOME PAGE — HERO
+===================================================== */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, #F5ECD8 0%, #EDD9BA 40%, #E0C89A 75%, #D4B890 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(200, 149, 108, 0.15) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  padding: 80px 24px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--terracota);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--terracota);
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--mid);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  letter-spacing: 0.03em;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.flame-deco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.pulse-ring {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid rgba(200, 149, 108, 0.5);
+  border-radius: 50%;
+  animation: pulse-ring 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(200, 149, 108, 0.4);
+  border-radius: 50%;
+  animation: pulse-ring 2.4s ease-in-out 0.5s infinite;
+}
+
+@keyframes pulse-ring {
+  0%   { transform: translateX(-50%) scale(1); opacity: 0.8; }
+  50%  { transform: translateX(-50%) scale(1.15); opacity: 0.4; }
+  100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+}
+
+/* =====================================================
+   HOME PAGE — COLLECTIONS GRID
+===================================================== */
+.collections {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.collection-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  will-change: transform;
+}
+.collection-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.collection-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 33, 23, 0);
+  transition: background var(--transition);
+}
+.collection-card:hover::after { background: rgba(44, 33, 23, 0.06); }
+
+.collection-inner {
+  padding: 48px 36px 40px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.collection-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.1;
+}
+
+.collection-text {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--mid);
+  line-height: 1.65;
+  margin-top: 10px;
+}
+
+.collection-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-top: 24px;
+  border-bottom: 1px solid var(--caramel);
+  padding-bottom: 3px;
+  transition: color var(--transition), border-color var(--transition);
+}
+.collection-card:hover .collection-cta {
+  color: var(--terracota);
+  border-color: var(--terracota);
+}
+
+/* =====================================================
+   HOME PAGE — FEATURED PRODUCTS
+===================================================== */
+.products {
+  padding: 100px 0;
+  background: var(--sand);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* =====================================================
+   HOME PAGE — ABOUT DIFERENCIAIS
+===================================================== */
+.about {
+  padding: 100px 0;
+  background: var(--sand);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 60px;
+}
+
+.about-card {
+  text-align: center;
+  padding: 48px 32px;
+  background: var(--cream);
+  border-radius: var(--radius);
+  border: 1px solid rgba(212, 184, 150, 0.3);
+  transition: transform var(--transition), box-shadow var(--transition);
+  will-change: transform;
+}
+.about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.about-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 24px;
+  color: var(--terracota);
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--dark);
+  margin-bottom: 14px;
+}
+
+.about-text {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 1.75;
+}
+
+/* =====================================================
+   HOME PAGE — INSTAGRAM
+===================================================== */
+.instagram { padding: 100px 0; background: var(--cream); }
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.insta-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.insta-item-bg {
+  width: 100%;
+  height: 100%;
+  transition: transform var(--transition);
+  will-change: transform;
+}
+.insta-item:hover .insta-item-bg { transform: scale(1.06); }
+
+.insta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 33, 23, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.insta-item:hover .insta-overlay { opacity: 1; }
+.insta-overlay svg { color: #fff; }
+.insta-overlay span {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+/* =====================================================
+   COLLECTION PAGE — HERO BANNER
+===================================================== */
+.collection-hero {
+  padding: 80px 0 70px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.collection-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+}
+
+.collection-hero-content { position: relative; z-index: 1; }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 28px;
+}
+.breadcrumb a { color: var(--mid); transition: color var(--transition); }
+.breadcrumb a:hover { color: var(--terracota); }
+.breadcrumb-sep { opacity: 0.5; }
+
+.collection-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.0;
+  margin-bottom: 20px;
+}
+
+.collection-hero-desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--mid);
+  max-width: 480px;
+  margin: 0 auto 32px;
+  line-height: 1.75;
+}
+
+.collection-hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.collection-hero-stat {
+  text-align: center;
+}
+
+.collection-hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1;
+  display: block;
+}
+
+.collection-hero-stat-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  display: block;
+  margin-top: 4px;
+}
+
+.collection-hero-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(122, 102, 85, 0.3);
+}
+
+/* =====================================================
+   COLLECTION PAGE — PRODUCTS GRID
+===================================================== */
+.collection-products {
+  padding: 80px 0 100px;
+  background: var(--cream);
+}
+
+.collection-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* =====================================================
+   COLLECTION PAGE — SORT & COUNT BAR
+===================================================== */
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(212, 184, 150, 0.3);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.collection-count {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--mid);
+  letter-spacing: 0.1em;
+}
+
+.collection-count strong { color: var(--dark); font-weight: 600; }
+
+.collection-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--mid);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sort-select {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--dark);
+  background: var(--cream);
+  border: 1px solid rgba(212, 184, 150, 0.5);
+  border-radius: 4px;
+  padding: 8px 14px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A6655' stroke-width='2' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  transition: border-color var(--transition);
+}
+.sort-select:focus { border-color: var(--terracota); }
+
+/* =====================================================
+   COLLECTION PAGE — OTHER COLLECTIONS
+===================================================== */
+.other-collections {
+  padding: 80px 0;
+  background: var(--sand);
+}
+
+.other-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.other-collection-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  will-change: transform;
+  text-align: center;
+}
+.other-collection-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.other-collection-inner {
+  padding: 32px 20px;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.other-collection-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.1;
+}
+
+.other-collection-link {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: color var(--transition);
+}
+.other-collection-card:hover .other-collection-link { color: var(--terracota); }
+
+/* =====================================================
+   RESPONSIVE — HOME
+===================================================== */
+@media (max-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .collection-products-grid { grid-template-columns: repeat(2, 1fr); }
+  .other-collections-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .hero { min-height: 80vh; }
+  .hero-ctas { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 280px; justify-content: center; }
+
+  .collections-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .collection-inner { height: 220px; padding: 32px 24px 28px; }
+  .collection-name { font-size: 1.5rem; }
+
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+  .instagram-grid .insta-item:nth-child(n+4) { display: none; }
+
+  .collection-products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .other-collections-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .collection-hero { padding: 56px 0 48px; }
+}
+
+@media (max-width: 480px) {
+  .collections-grid { grid-template-columns: 1fr; }
+  .hero-headline { letter-spacing: 0.06em; }
+  .collection-hero-meta { gap: 20px; }
+  .collection-products-grid { grid-template-columns: 1fr; }
+  .other-collections-grid { grid-template-columns: repeat(2, 1fr); }
+}
